@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVANT GARDE | Bất Động Sản Nghệ Thuật</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #ccff00;
+            --dark-bg: #050505;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-heavy {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Neon effects */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(204, 255, 0, 0.6);
+            color: var(--neon-green);
+        }
+
+        .neon-border {
+            border: 1px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+
+        /* Broken Grid Layouts */
+        .broken-image-container {
+            position: relative;
+        }
+
+        .broken-image-overlay {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: -1;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-green);
+        }
+
+        /* Oversized Text */
+        .hero-title {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.95; /* Relaxed slightly to prevent internal line overlap */
+            letter-spacing: -0.05em;
+        }
+
+        .floating-badge {
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .parallax-bg {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Custom Shapes */
+        .shape-blob {
+            background: var(--neon-green);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            filter: blur(80px);
+            opacity: 0.1;
+            position: absolute;
+        }
+
+        .nav-scrolled {
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            background: rgba(5, 5, 5, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="selection:bg-[#ccff00] selection:text-black">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-[100] transition-all duration-500 py-8 px-6 lg:px-12">
+        <div class="max-w-screen-2xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-heavy tracking-tighter flex items-center gap-2 group">
+                <span class="w-8 h-8 bg-[#ccff00] rounded-full flex items-center justify-center text-black group-hover:rotate-12 transition-transform">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <span class="text-white uppercase">AVANT</span><span class="text-[#ccff00] uppercase">GARDE</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#projects" class="text-xs font-bold uppercase tracking-[0.3em] hover:text-[#ccff00] transition-colors">DỰ ÁN</a>
+                <a href="#philosophy" class="text-xs font-bold uppercase tracking-[0.3em] hover:text-[#ccff00] transition-colors">TRIẾT LÝ</a>
+                <a href="#features" class="text-xs font-bold uppercase tracking-[0.3em] hover:text-[#ccff00] transition-colors">TIỆN ÍCH</a>
+                <a href="#contact" class="px-6 py-2 border-2 border-[#ccff00] text-[#ccff00] font-black uppercase text-[10px] tracking-widest hover:bg-[#ccff00] hover:text-black transition-all">LIÊN HỆ</a>
+            </div>
+
+            <button id="menu-toggle" class="lg:hidden text-white">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#050505] z-[110] flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-500">
+        <button id="menu-close" class="absolute top-8 right-8 text-white">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <a href="#projects" class="mobile-link text-4xl font-heavy uppercase hover:text-[#ccff00]">DỰ ÁN</a>
+        <a href="#philosophy" class="mobile-link text-4xl font-heavy uppercase hover:text-[#ccff00]">TRIẾT LÝ</a>
+        <a href="#features" class="mobile-link text-4xl font-heavy uppercase hover:text-[#ccff00]">TIỆN ÍCH</a>
+        <a href="#contact" class="mobile-link text-4xl font-heavy uppercase hover:text-[#ccff00]">LIÊN HỆ</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center pt-32 lg:pt-40 overflow-hidden px-6 lg:px-12">
+            <div class="shape-blob w-[500px] h-[500px] top-[-10%] left-[-10%]"></div>
+            <div class="shape-blob w-[600px] h-[600px] bottom-[-10%] right-[-10%]"></div>
+            
+            <div class="max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-12 w-full">
+                <div class="lg:col-span-9 z-10">
+                    <!-- Increased margin-bottom (mb-12) to prevent overlap with title -->
+                    <span class="inline-block text-[#ccff00] font-bold tracking-[0.5em] mb-12 uppercase text-xs md:text-sm reveal">Kiến Tạo Biểu Tượng 2024</span>
+                    <h1 class="hero-title font-heavy uppercase mb-16 reveal" style="transition-delay: 0.1s;">
+                        SỐNG <br>
+                        <span class="text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.4);">PHÁ</span> <br>
+                        CÁCH
+                    </h1>
+                    <p class="max-w-xl text-lg md:text-2xl text-white/40 font-light leading-relaxed mb-12 reveal" style="transition-delay: 0.2s;">
+                        Nơi kiến trúc không chỉ là những khối bê tông, mà là một ngôn ngữ biểu đạt cái tôi độc bản. Khám phá không gian sống phá vỡ mọi quy chuẩn.
+                    </p>
+                    <div class="flex flex-wrap gap-6 reveal" style="transition-delay: 0.3s;">
+                        <a href="#projects" class="px-12 py-6 bg-[#ccff00] text-black font-heavy text-lg uppercase tracking-wider hover:bg-white transition-all transform hover:-translate-y-1 shadow-[0_10px_30px_rgba(204,255,0,0.3)] flex items-center gap-3">
+                            KHÁM PHÁ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                        <button class="px-12 py-6 border border-white/20 font-heavy text-lg uppercase tracking-wider hover:border-[#ccff00] hover:text-[#ccff00] transition-all">TƯ VẤN NGAY</button>
+                    </div>
+                </div>
+
+                <!-- Floating Rotating Badge -->
+                <div class="hidden lg:flex lg:col-span-3 items-end justify-end pb-24">
+                    <div class="relative w-48 h-48 floating-badge">
+                        <svg viewBox="0 0 100 100" class="w-full h-full fill-white/10">
+                            <path id="circlePath" d="M 50, 50 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="transparent" />
+                            <text font-size="8" class="uppercase tracking-[2px] font-black">
+                                <textPath xlinkHref="#circlePath">
+                                    • ĐẲNG CẤP THƯỢNG LƯU • THIẾT KẾ ĐỘC BẢN • TẦM NHÌN TƯƠNG LAI
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="#ccff00"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Big Subtle Quote -->
+        <section id="philosophy" class="py-32 overflow-hidden bg-[#080808] border-y border-white/5">
+            <div class="container mx-auto px-6">
+                <p class="text-6xl md:text-8xl lg:text-[120px] font-heavy leading-[0.85] uppercase tracking-tighter text-white/5 select-none reveal">
+                    "KHÔNG GIAN <br>
+                    LÀ <span class="text-white/20">BẢN NGUYÊN</span> <br>
+                    CỦA CẢM XÚC."
+                </p>
+            </div>
+        </section>
+
+        <!-- Feature Grid (Broken Grid Feel) -->
+        <section id="features" class="py-32 px-6 lg:px-12">
+            <div class="max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-[#ccff00] font-bold uppercase tracking-widest text-xs mb-4 block">TIỆN ÍCH ĐẶC QUYỀN</span>
+                    <h2 class="text-5xl md:text-7xl font-heavy uppercase leading-none mb-10 tracking-tighter">NGHỆ THUẬT VỊ NHÂN SINH</h2>
+                    <p class="text-white/50 text-xl font-light leading-relaxed mb-12">
+                        Chúng tôi từ chối sự rập khuôn. Mỗi công trình là một cuộc đối thoại giữa bối cảnh văn hóa và hơi thở thời đại, tạo nên những giá trị không thể sao chép.
+                    </p>
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6 group">
+                            <div class="w-12 h-12 glass flex items-center justify-center text-[#ccff00] group-hover:bg-[#ccff00] group-hover:text-black transition-all">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L22 22"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-heavy uppercase mb-2">CẤU TRÚC PHÁ CÁCH</h4>
+                                <p class="text-white/40 text-sm">Xóa nhòa ranh giới giữa thiên nhiên và không gian nội thất.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6 group">
+                            <div class="w-12 h-12 glass flex items-center justify-center text-[#ccff00] group-hover:bg-[#ccff00] group-hover:text-black transition-all">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-heavy uppercase mb-2">VẬT LIỆU TƯƠNG LAI</h4>
+                                <p class="text-white/40 text-sm">Sử dụng đá tự nhiên hiếm và hệ nhôm kính cao cấp nhất.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 gap-6 relative reveal" style="transition-delay: 0.2s;">
+                    <div class="pt-24">
+                        <div class="relative overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 neon-border aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1600607687940-4e2a09695d51?auto=format&fit=crop&w=800" alt="Interior" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="relative overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 border border-white/10 aspect-[3/4] mb-6">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800" alt="Architecture" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 bg-blue-600/10 border-l-4 border-blue-600 backdrop-blur-xl">
+                            <span class="text-4xl font-heavy mb-2 block">88+</span>
+                            <p class="text-[10px] uppercase font-bold tracking-widest text-white/50">Dự án toàn cầu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects (Broken Grid Selection) -->
+        <section id="projects" class="py-32 bg-[#050505]">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-between items-end mb-20 reveal">
+                    <div>
+                        <span class="text-[#ccff00] font-bold uppercase tracking-widest text-xs mb-4 block">DANH MỤC BIỂU TƯỢNG</span>
+                        <h2 class="text-5xl md:text-8xl font-heavy uppercase leading-none tracking-tighter">TUYỆT TÁC <br> ĐANG CHỜ</h2>
+                    </div>
+                    <div class="hidden md:block">
+                        <button class="text-[#ccff00] font-black uppercase text-xs tracking-widest border-b-2 border-[#ccff00] pb-2 hover:text-white hover:border-white transition-all">XEM TẤT CẢ DỰ ÁN</button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-8 relative group overflow-hidden cursor-pointer reveal">
+                        <div class="aspect-video lg:aspect-auto lg:h-[600px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200" alt="Project 1" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-10 left-10">
+                            <span class="text-[#ccff00] font-bold text-xs tracking-[0.3em] uppercase mb-4 block">BIỆT THỰ VEN BIỂN</span>
+                            <h3 class="text-4xl font-heavy uppercase tracking-tighter">THE NEON VILLA</h3>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 relative group overflow-hidden cursor-pointer reveal" style="transition-delay: 0.1s;">
+                        <div class="aspect-[3/4] lg:h-[600px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800" alt="Project 2" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-10 left-10">
+                            <span class="text-[#ccff00] font-bold text-xs tracking-[0.3em] uppercase mb-4 block">PENTHOUSE</span>
+                            <h3 class="text-4xl font-heavy uppercase tracking-tighter">SKYLOFT 88</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Contact -->
+        <section id="contact" class="py-40 relative overflow-hidden bg-[#0a0a0a]">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[30vw] font-heavy text-white/[0.02] uppercase leading-none select-none pointer-events-none">CONTACT</div>
+            
+            <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-24 items-center">
+                <div class="reveal">
+                    <h2 class="text-6xl md:text-8xl font-heavy uppercase leading-none mb-12 tracking-tighter">HÀNH TRÌNH <br> BẮT ĐẦU</h2>
+                    <p class="text-xl text-white/50 font-light leading-relaxed mb-16">
+                        Chúng tôi kiến tạo những trải nghiệm không gian sống cá nhân hóa. Hãy để lại thông tin, đội ngũ cố vấn sẽ liên hệ với bạn trong vòng 24h.
+                    </p>
+                    <div class="space-y-10">
+                        <div class="flex items-center gap-6">
+                            <div class="text-[#ccff00]"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+                            <span class="text-3xl font-heavy tracking-tighter">1900 8888</span>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="text-[#ccff00]"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                            <span class="text-3xl font-heavy tracking-tighter uppercase">QUẬN 1, TP. HỒ CHÍ MINH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-12 md:p-16 border-t-8 border-[#ccff00] reveal" style="transition-delay: 0.2s;">
+                    <form action="#" class="space-y-10">
+                        <div class="grid md:grid-cols-2 gap-10">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-white/30">Họ và tên</label>
+                                <input type="text" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ccff00] transition-colors" placeholder="Nguyễn Hoàng Nam">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-white/30">Số điện thoại</label>
+                                <input type="tel" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ccff00] transition-colors" placeholder="090 000 0000">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-black tracking-widest text-white/30">Dự án quan tâm</label>
+                            <select class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ccff00] transition-colors appearance-none cursor-pointer">
+                                <option class="bg-[#0a0a0a]">Penthouse Trung Tâm</option>
+                                <option class="bg-[#0a0a0a]">Biệt Thự Đơn Lập</option>
+                                <option class="bg-[#0a0a0a]">Khu Phức Hợp</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-6 bg-[#ccff00] text-black font-heavy uppercase tracking-[0.2em] hover:bg-white transition-all transform hover:scale-[1.02] shadow-[0_20px_40px_rgba(204,255,0,0.15)]">GỬI YÊU CẦU NGAY</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-24 border-t border-white/5 px-6 lg:px-12 bg-[#050505]">
+        <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="text-3xl font-heavy tracking-tighter">
+                AVANT<span class="text-[#ccff00]">GARDE</span>
+            </div>
+            <div class="flex gap-12 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+                <a href="#" class="hover:text-[#ccff00]">Facebook</a>
+                <a href="#" class="hover:text-[#ccff00]">Instagram</a>
+                <a href="#" class="hover:text-[#ccff00]">Linkedin</a>
+            </div>
+            <div class="text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">
+                © 2024 AVANTGARDE REAL ESTATE | KIẾN TRÚC TƯƠNG LAI
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Reveal animations on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check
+        revealOnScroll();
+
+        // Simple mouse parallax for shapes
+        const shapes = document.querySelectorAll('.shape-blob');
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 20;
+                shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

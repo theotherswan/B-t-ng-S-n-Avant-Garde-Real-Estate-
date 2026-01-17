@@ -1,0 +1,7 @@
+{
+  "name": "Avant-Garde Real Estate",
+  "description": "A luxury real estate landing page featuring experimental layouts, oversized typography, and neon accents with a dark theme, all in Vietnamese.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
